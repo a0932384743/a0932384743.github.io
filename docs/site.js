@@ -186,9 +186,9 @@ function drawHeroFallback(context, width, height, time) {
 const steps = [...document.querySelectorAll('.step')];
 const stageLinks = [...document.querySelectorAll('.stage-nav a')];
 const stageLabels = [
-  ['Web UI', 'API', 'Device Data'],
-  ['On-Premises', 'VPN', 'AWS'],
-  ['Metrics', 'Logs', 'Alerts']
+  { nodes: ['Web UI', 'API', 'Device Data'], color: '#6546db' },
+  { nodes: ['On-Premises', 'VPN', 'AWS'], color: '#00668b' },
+  { nodes: ['Metrics', 'Logs', 'Alerts'], color: '#a32d67' }
 ];
 let activeStage = 0;
 
@@ -204,10 +204,10 @@ const redrawArchitecture = mountCanvas(document.querySelector('#architecture'), 
   nodes.forEach(([x, y], index) => {
     platform(context, x, y, 55, 28, 13, index === 1);
     if (index === 1) platform(context, x, y - 22, 39, 19, 12, true);
-    context.fillStyle = index === 1 ? accent : '#394372';
+    context.fillStyle = index === 1 ? stageLabels[activeStage].color : '#394372';
     context.font = '600 17px ui-monospace, monospace';
     context.textAlign = 'center';
-    context.fillText(stageLabels[activeStage][index], x, y + 67);
+    context.fillText(stageLabels[activeStage].nodes[index], x, y + 67);
   });
   context.restore();
 });
@@ -234,7 +234,16 @@ function updateStageFromScroll() {
   if (activeStage !== index) setStage(index);
 }
 
-stageLinks.forEach((link, index) => link.addEventListener('click', () => setStage(index)));
+stageLinks.forEach((link, index) => {
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const step = steps[index];
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    step.scrollIntoView({ block: 'start', behavior: 'instant' });
+    setStage(index);
+  });
+});
 addEventListener('scroll', () => {
   if (!pendingScroll) pendingScroll = requestAnimationFrame(updateStageFromScroll);
 }, { passive: true });
@@ -250,6 +259,7 @@ async function startHero() {
   try {
     const webgl = canvas.getContext('webgl2', { alpha: true, antialias: true });
     if (!webgl) throw new Error('WebGL 2 unavailable');
+    network.dataset.renderer = 'loading-three';
     const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
     renderer = new THREE.WebGLRenderer({ canvas, context: webgl, alpha: true, antialias: true });
     renderer.setClearColor(0xffffff, 0);
@@ -347,6 +357,7 @@ async function startHero() {
       visibility.disconnect();
       motionPreference.removeEventListener('change', refreshMotion);
       motionToggle?.removeEventListener('motionchange', refreshMotion);
+      network.dataset.renderer = 'webgl-context-lost';
       canvas.replaceWith(network);
       mountCanvas(network, drawHeroFallback);
     }, { once: true });
@@ -358,6 +369,7 @@ async function startHero() {
     motionPreference.addEventListener('change', refreshMotion);
     motionToggle?.addEventListener('motionchange', refreshMotion);
   } catch {
+    network.dataset.renderer = network.dataset.renderer === 'loading-three' ? 'three-unavailable' : 'webgl-unavailable';
     renderer?.dispose();
     mountCanvas(network, drawHeroFallback);
   }
