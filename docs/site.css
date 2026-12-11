@@ -109,3 +109,28 @@ h3 { font-size: clamp(1.16rem, 2.2vw, 1.65rem); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.skill, .timeline article) {
+    transition: translate 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.skill, .timeline article):hover {
+      translate: 0 -4px;
+      border-color: #aba3ee;
+      box-shadow: 0 12px 28px #5142aa21;
+    }
+  }
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    :is(.skill, .timeline article) {
+      animation: card-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+  }
+}
+
+@keyframes card-enter {
+  from { opacity: 0.5; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
