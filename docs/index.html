@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="陳志瑋 Jr-Wei Chen 的工程作品集。全端開發、AWS 雲端建置與 Kubernetes 維運。">
-  <meta name="theme-color" content="#0b1416">
+  <meta name="theme-color" content="#f8faff">
   <title>陳志瑋 Jr-Wei Chen｜雲端與全端工程</title>
-  <link rel="stylesheet" href="./site.css">
-  <script src="./site.js" defer></script>
+  <link rel="stylesheet" href="./site.css?v=2">
+  <script src="./site.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
   <header class="header">
     <nav class="container nav" aria-label="主選單">
       <a class="brand" href="#top"><span aria-hidden="true">JW</span> Jr-Wei Chen</a>
-      <div class="nav-links"><a href="#work">專案</a><a href="#experience">經歷</a><a href="#contact">聯絡 ↗</a></div>
+      <div class="nav-links"><a href="#work">專案</a><a href="#skills">技能</a><a href="#experience">經歷</a><a href="#contact">聯絡 ↗</a></div>
     </nav>
   </header>
   <main id="main">
@@ -29,6 +29,7 @@
         <div class="visual">
           <canvas id="network" aria-hidden="true"></canvas>
           <div class="visual-label"><span></span> CLOUD / IOT</div>
+          <button class="motion-toggle" type="button" hidden>暫停動畫</button>
           <p class="visual-caption">AWS <span>·</span> Kubernetes <span>·</span> Observability</p>
         </div>
       </div>
@@ -63,6 +64,17 @@
             <ul class="tags"><li>Prometheus</li><li>Grafana</li><li>Loki</li><li>CloudWatch</li></ul>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section id="skills" class="skills container" aria-labelledby="skills-title">
+      <p class="eyebrow"><span></span> TECH STACK</p>
+      <h2 id="skills-title">技能與工具</h2>
+      <div class="skill-grid">
+        <article class="skill"><h3>前端與介面</h3><p>打造響應式管理介面，串接後端 API 並呈現設備狀態。</p><ul class="tags"><li>Vue.js</li><li>React</li><li>Angular</li><li>JavaScript</li><li>HTML / CSS</li></ul></article>
+        <article class="skill"><h3>後端與資料</h3><p>開發服務與 API，處理資料庫整合與時序資料維運。</p><ul class="tags"><li>Java / Spring Boot</li><li>Node.js / Express</li><li>MySQL</li><li>PostgreSQL</li><li>Cassandra</li><li>MongoDB</li></ul></article>
+        <article class="skill"><h3>雲端與容器</h3><p>建置 AWS 測試與正式環境，管理容器部署、網路與負載平衡。</p><ul class="tags"><li>AWS / EKS</li><li>GCP</li><li>Kubernetes</li><li>Docker</li><li>Nginx</li><li>Site-to-Site VPN</li></ul></article>
+        <article class="skill"><h3>監控與維運</h3><p>串接監控與日誌，追蹤雲端費用並排查服務問題。</p><ul class="tags"><li>Prometheus</li><li>Grafana</li><li>Loki</li><li>CloudWatch</li><li>Cost Explorer</li><li>AWS WAF</li></ul></article>
       </div>
     </section>
 
