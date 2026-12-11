@@ -1,5 +1,22 @@
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-const accent = '#9af2cf';
+const accent = '#6546db';
+const motionToggle = document.querySelector('.motion-toggle');
+let paused = false;
+const motionEnabled = () => !paused && !motionPreference.matches;
+
+function updateMotionToggle() {
+  if (!motionToggle) return;
+  motionToggle.hidden = motionPreference.matches;
+  motionToggle.textContent = paused ? '播放動畫' : '暫停動畫';
+}
+
+motionToggle?.addEventListener('click', () => {
+  paused = !paused;
+  updateMotionToggle();
+  motionToggle.dispatchEvent(new Event('motionchange'));
+});
+motionPreference.addEventListener('change', updateMotionToggle);
+updateMotionToggle();
 
 function polygon(context, points, fill, stroke) {
   context.beginPath();
@@ -19,17 +36,17 @@ function platform(context, x, y, width, depth, height, active) {
   const top = [x, y - depth];
   const right = [x + width, y];
   const bottom = [x, y + depth];
-  const border = active ? '#82dcb8' : '#3b6666';
-  polygon(context, [left, bottom, [x, y + depth + height], [x - width, y + height]], '#143a36', border);
-  polygon(context, [bottom, right, [x + width, y + height], [x, y + depth + height]], '#0d2929', border);
+  const border = active ? '#7660cc' : '#9a9bd5';
+  polygon(context, [left, bottom, [x, y + depth + height], [x - width, y + height]], '#a79aee', border);
+  polygon(context, [bottom, right, [x + width, y + height], [x, y + depth + height]], '#7465c5', border);
   const surface = context.createLinearGradient(x - width, y - depth, x + width, y + depth);
-  surface.addColorStop(0, active ? '#4a9983' : '#244b4a');
-  surface.addColorStop(1, '#102e2d');
+  surface.addColorStop(0, active ? '#f0bbfa' : '#cdd5ff');
+  surface.addColorStop(1, '#b5c3f5');
   polygon(context, [left, top, right, bottom], surface, border);
 }
 
 function grid(context, width, height, spacing) {
-  context.strokeStyle = '#8bddd013';
+  context.strokeStyle = '#6654b926';
   context.beginPath();
   for (let x = -height; x < width + height; x += spacing) {
     context.moveTo(x, 0);
@@ -46,7 +63,7 @@ function connect(context, start, end, progress) {
   const dx = endX - x;
   const dy = endY - y;
   const length = Math.hypot(dx, dy) || 1;
-  context.strokeStyle = '#70bea19c';
+  context.strokeStyle = '#7564c7a0';
   context.beginPath();
   context.moveTo(x, y);
   context.lineTo(endX, endY);
@@ -58,7 +75,7 @@ function connect(context, start, end, progress) {
     x + dx * progress,
     y + dy * progress
   );
-  trail.addColorStop(0, '#9af2cf00');
+  trail.addColorStop(0, '#6546db00');
   trail.addColorStop(1, accent);
   context.strokeStyle = trail;
   context.lineWidth = 2;
@@ -80,7 +97,7 @@ function mountCanvas(canvas, draw) {
   let pixelRatio = 1;
 
   function schedule() {
-    if (!frame && visible && width && height && (needsDraw || !motionPreference.matches)) {
+    if (!frame && visible && width && height && (needsDraw || motionEnabled())) {
       frame = requestAnimationFrame(render);
     }
   }
@@ -90,7 +107,7 @@ function mountCanvas(canvas, draw) {
     if (!visible) return;
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     context.clearRect(0, 0, width, height);
-    draw(context, width, height, motionPreference.matches ? 0 : time / 1000);
+    draw(context, width, height, motionEnabled() ? time / 1000 : 0);
     needsDraw = false;
     schedule();
   }
@@ -119,6 +136,7 @@ function mountCanvas(canvas, draw) {
     redraw();
   }).observe(canvas);
   motionPreference.addEventListener('change', redraw);
+  motionToggle?.addEventListener('motionchange', redraw);
   return redraw;
 }
 
@@ -127,7 +145,7 @@ let pointerX = 0;
 let pointerY = 0;
 network.parentElement.addEventListener('pointermove', (event) => {
   if (event.pointerType !== 'mouse') return;
-  const bounds = network.getBoundingClientRect();
+  const bounds = event.currentTarget.getBoundingClientRect();
   pointerX = (event.clientX - bounds.left) / bounds.width - 0.5;
   pointerY = (event.clientY - bounds.top) / bounds.height - 0.5;
 });
@@ -136,11 +154,11 @@ network.parentElement.addEventListener('pointerleave', () => {
   pointerY = 0;
 });
 
-mountCanvas(network, (context, width, height, time) => {
+function drawHeroFallback(context, width, height, time) {
   grid(context, width, height, 38);
   const scale = Math.min(width / 500, height / 400);
-  const offsetX = motionPreference.matches ? 0 : pointerX * 30;
-  const offsetY = motionPreference.matches ? 0 : pointerY * 22;
+  const offsetX = motionEnabled() ? pointerX * 30 : 0;
+  const offsetY = motionEnabled() ? pointerY * 22 : 0;
   context.save();
   context.translate(width / 2 + offsetX, height / 2 + offsetY);
   context.scale(scale, scale);
@@ -163,7 +181,7 @@ mountCanvas(network, (context, width, height, time) => {
   context.shadowBlur = 0;
   polygon(context, [[-18, -67 + float], [0, -76 + float], [18, -67 + float], [0, -58 + float]], accent, accent);
   context.restore();
-});
+}
 
 const steps = [...document.querySelectorAll('.step')];
 const stageLinks = [...document.querySelectorAll('.stage-nav a')];
@@ -186,7 +204,7 @@ const redrawArchitecture = mountCanvas(document.querySelector('#architecture'), 
   nodes.forEach(([x, y], index) => {
     platform(context, x, y, 55, 28, 13, index === 1);
     if (index === 1) platform(context, x, y - 22, 39, 19, 12, true);
-    context.fillStyle = index === 1 ? accent : '#d2e4df';
+    context.fillStyle = index === 1 ? accent : '#394372';
     context.font = '600 17px ui-monospace, monospace';
     context.textAlign = 'center';
     context.fillText(stageLabels[activeStage][index], x, y + 67);
@@ -223,3 +241,126 @@ addEventListener('scroll', () => {
 addEventListener('resize', updateStageFromScroll);
 setStage(0);
 updateStageFromScroll();
+
+async function startHero() {
+  // A separate canvas keeps the 2D fallback usable if WebGL initialization fails.
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden', 'true');
+  let renderer;
+  try {
+    const webgl = canvas.getContext('webgl2', { alpha: true, antialias: true });
+    if (!webgl) throw new Error('WebGL 2 unavailable');
+    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
+    renderer = new THREE.WebGLRenderer({ canvas, context: webgl, alpha: true, antialias: true });
+    renderer.setClearColor(0xffffff, 0);
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(37, 1, 0.1, 80);
+    camera.position.set(7, 5, 9);
+    camera.lookAt(0, 0.2, 0);
+    const model = new THREE.Group();
+    scene.add(model);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x9b89d4, 2.6));
+    const light = new THREE.DirectionalLight(0xffffff, 3);
+    light.position.set(1, 5, 4);
+    scene.add(light);
+
+    const core = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.25, 0),
+      new THREE.MeshPhysicalMaterial({ color: 0x7454ff, metalness: 0.17, roughness: 0.26, clearcoat: 0.7, flatShading: true })
+    );
+    model.add(core);
+    const outline = new THREE.LineSegments(
+      new THREE.EdgesGeometry(core.geometry),
+      new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.52 })
+    );
+    core.add(outline);
+    const rail = new THREE.Mesh(
+      new THREE.TorusGeometry(2.5, 0.021, 8, 100),
+      new THREE.MeshBasicMaterial({ color: 0x8d75ee, transparent: true, opacity: 0.62 })
+    );
+    rail.rotation.x = Math.PI / 2;
+    model.add(rail);
+    const secondRail = rail.clone();
+    secondRail.rotation.x = Math.PI / 3.8;
+    secondRail.rotation.y = Math.PI / 4;
+    model.add(secondRail);
+
+    const geometry = new THREE.BoxGeometry(0.48, 0.48, 0.48);
+    const colors = [0x13bcea, 0xf76ab1, 0xffae39, 0x4ed0b0, 0x9f7af5, 0x52a3ff];
+    const satellites = colors.map((color) => {
+      const cube = new THREE.Mesh(geometry, new THREE.MeshPhysicalMaterial({ color, roughness: 0.3, clearcoat: 0.7 }));
+      model.add(cube);
+      return cube;
+    });
+
+    let visible = false;
+    let frame = 0;
+    let time = 0;
+    let lastFrame = null;
+    function queueRender() {
+      if (visible && !frame) frame = requestAnimationFrame(render);
+    }
+
+    function render(timestamp) {
+      frame = 0;
+      if (!visible) return;
+      if (motionEnabled() && lastFrame !== null) time += Math.min(timestamp - lastFrame, 40) / 1000;
+      lastFrame = motionEnabled() ? timestamp : null;
+      const viewX = motionEnabled() ? pointerX : 0;
+      const viewY = motionEnabled() ? pointerY : 0;
+      model.rotation.set(viewY * 0.32, time * 0.21 + viewX * 0.48, 0);
+      core.position.y = 0.2 + Math.sin(time * 1.6) * 0.16;
+      core.rotation.set(time * 0.28, time * 0.38, 0.14);
+      satellites.forEach((cube, index) => {
+        const angle = index * Math.PI / 3 + time * (index % 2 === 0 ? 0.36 : -0.28);
+        cube.position.set(Math.cos(angle) * 2.5, Math.sin(angle + index) * 0.64, Math.sin(angle) * 2.5);
+        cube.rotation.set(time * 0.7 + index, time * 0.5 + index, index * 0.22);
+      });
+      renderer.render(scene, camera);
+      if (motionEnabled()) queueRender();
+    }
+
+    const observer = new ResizeObserver(() => {
+      const { clientWidth: width, clientHeight: height } = canvas;
+      if (!width || !height) return;
+      camera.aspect = width / height;
+      camera.zoom = Math.min(1, camera.aspect / 1.12);
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height, false);
+      queueRender();
+    });
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      lastFrame = null;
+      if (visible) queueRender();
+    });
+    const refreshMotion = () => {
+      lastFrame = null;
+      queueRender();
+    };
+    canvas.addEventListener('webglcontextlost', () => {
+      visible = false;
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      visibility.disconnect();
+      motionPreference.removeEventListener('change', refreshMotion);
+      motionToggle?.removeEventListener('motionchange', refreshMotion);
+      canvas.replaceWith(network);
+      mountCanvas(network, drawHeroFallback);
+    }, { once: true });
+    canvas.id = network.id;
+    canvas.dataset.renderer = 'three';
+    network.replaceWith(canvas);
+    observer.observe(canvas);
+    visibility.observe(canvas);
+    motionPreference.addEventListener('change', refreshMotion);
+    motionToggle?.addEventListener('motionchange', refreshMotion);
+  } catch {
+    renderer?.dispose();
+    mountCanvas(network, drawHeroFallback);
+  }
+}
+
+startHero();
