@@ -27,7 +27,7 @@
     "cypress": "^9.5.2",
     "dotenv-webpack": "^8.0.1",
     "eslint": "^8.22.0",
-    "favicons": "^7.0.1",
+    "favicons": "^7.3.1",
     "favicons-webpack-plugin": "^6.0.0-alpha.1",
     "file-loader": "^6.2.0",
     "gh-pages": "^4.0.0",
