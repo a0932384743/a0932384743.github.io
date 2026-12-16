@@ -6,15 +6,15 @@
   <meta name="description" content="陳志瑋 Jr-Wei Chen，資深全端／雲端工程師（自由工作者）。全端開發、AWS 雲端建置與 Kubernetes 維運。">
   <meta name="theme-color" content="#fafbff">
   <title>陳志瑋 Jr-Wei Chen｜雲端與全端工程</title>
-  <link rel="stylesheet" href="./site.css?v=4">
-  <script src="./site.js?v=3" defer></script>
+  <link rel="stylesheet" href="./site.css?v=5">
+  <script src="./site.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
   <header class="header">
     <nav class="container nav" aria-label="主選單">
       <a class="brand" href="#top"><span aria-hidden="true">JW</span> Jr-Wei Chen</a>
-      <div class="nav-links"><a href="#work">專案</a><a href="#skills">技能</a><a href="#experience">經歷</a><a href="#contact">聯絡 ↗</a></div>
+      <div class="nav-links"><a href="#work">專案</a><a href="#skills">技能</a><a href="#experience">經歷</a><a href="#cooperate">合作</a><a href="#contact">聯絡 ↗</a></div>
     </nav>
   </header>
   <main id="main">
@@ -25,13 +25,28 @@
           <h1 id="intro">從全端開發<br>到<span>雲端維運</span></h1>
           <p class="hero-role">資深全端／雲端工程師（自由工作者）</p>
           <p class="hero-description">曾參與工業物聯網平台開發與 AWS 雲端建置，具備 Kubernetes 服務上線、監控與維運經驗。</p>
-          <div class="hero-links"><a class="button" href="#work">探索專案 <span aria-hidden="true">↓</span></a><a class="text-link" href="https://github.com/a0932384743">GitHub ↗</a></div>
+          <p class="availability">可全遠端兼職或按件合作，平日白天可配合線上會議。</p>
+          <div class="hero-links"><a class="button" href="#work">探索專案 <span aria-hidden="true">↓</span></a><a class="text-link" href="#resume">中文履歷 ↓</a><a class="text-link" href="https://github.com/a0932384743">GitHub ↗</a></div>
         </div>
-        <div class="visual">
-          <canvas id="network" aria-hidden="true"></canvas>
-          <div class="visual-label"><span></span> CLOUD / IOT</div>
-          <button class="motion-toggle" type="button" hidden>暫停動畫</button>
-          <p class="visual-caption">AWS <span>·</span> Kubernetes <span>·</span> Observability</p>
+        <div class="cloud-card">
+          <div class="visual cloud-stage" tabindex="0" aria-label="雲端模型" aria-describedby="cloud-gesture">
+            <canvas id="network" aria-hidden="true"></canvas>
+            <div class="visual-label"><span></span> CLOUD / IOT</div>
+            <p class="visual-caption" id="cloud-gesture">拖曳或用方向鍵探索</p>
+            <button class="motion-toggle" type="button" hidden>暫停動畫</button>
+          </div>
+          <div class="cloud-controls" hidden>
+            <div class="cloud-buttons" role="group" aria-label="選擇資料路徑節點">
+              <button type="button" data-node="0" aria-pressed="true">IoT 裝置</button>
+              <button type="button" data-node="1" aria-pressed="false">Kubernetes</button>
+              <button type="button" data-node="2" aria-pressed="false">Grafana</button>
+            </div>
+            <p class="cloud-status" role="status">IoT 裝置收集感測值，並送出遙測資料。</p>
+            <div class="cloud-buttons cloud-actions">
+              <button type="button" data-cloud-send>模擬資料傳送</button>
+              <button type="button" data-cloud-reset>重設視角</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -68,6 +83,15 @@
       </div>
     </section>
 
+    <section class="container cloud-case" aria-labelledby="cloud-case-title">
+      <h2 id="cloud-case-title">雲端維運案例</h2>
+      <div class="skill-grid">
+        <article class="skill"><h3>問題</h3><p>工業物聯網平台上線後，需要掌握容器服務狀態、排查異常，並追蹤 AWS 資源成本。</p></article>
+        <article class="skill"><h3>做法</h3><p>整合 Prometheus 指標、Grafana 儀表板與 Loki 日誌，將日誌備份至 S3，並使用 CloudWatch 與 Cost Explorer 追蹤服務及費用。</p></article>
+        <article class="skill"><h3>成果</h3><p>維運時可從指標發現異常，再用日誌定位問題，並依資源用量評估調校與成本。</p></article>
+      </div>
+    </section>
+
     <section id="web-projects" class="skills container" aria-labelledby="web-projects-title">
       <p class="eyebrow"><span></span> WEB PROJECTS</p>
       <h2 id="web-projects-title">網站作品集</h2>
@@ -75,6 +99,7 @@
         <article class="skill">
           <h3>OPENTIX 兩廳院文化生活</h3>
           <p>藝文節目探索與售票平台。觀眾可依音樂、戲劇、舞蹈等類型探索節目，查閱演出場次並線上購票。支援電子票的活動可使用電子票入場。</p>
+          <p class="project-experience">專案經驗涵蓋 Vue.js／Nuxt 前端技術及藝文售票網站。</p>
           <ul class="tags" aria-label="使用技術"><li>Vue.js</li><li>Nuxt</li><li>jQuery</li></ul>
           <p><a class="text-link" href="https://www.opentix.life/" aria-label="瀏覽 OPENTIX 兩廳院文化生活">瀏覽網站 ↗</a></p>
         </article>
@@ -93,6 +118,7 @@
         <article class="skill">
           <h3>Marshall</h3>
           <p>Marshall 台灣總代理的品牌電商頁。彙整耳機、藍牙喇叭及家庭劇院等產品，讓訪客瀏覽價格、將商品加入購物車，並查詢授權通路與售後服務。</p>
+          <p class="project-experience">專案經驗涵蓋 React／Next.js 前端技術及品牌電商頁。</p>
           <ul class="tags" aria-label="使用技術"><li>React</li><li>Next.js</li><li>Bootstrap</li></ul>
           <p><a class="text-link" href="https://www.pezcrown.com/brand/Marshall" aria-label="瀏覽 Marshall">瀏覽網站 ↗</a></p>
         </article>
@@ -105,6 +131,7 @@
         <article class="skill">
           <h3>Humongous Fan</h3>
           <p>工業用高流量低轉速（HVLS）風扇的英文產品型錄。依系列與尺寸整理機型，方便採購方查閱規格、安裝資料並提出詢價。</p>
+          <p class="project-experience">專案經驗涵蓋 WordPress 產品型錄與 WooCommerce 平台。</p>
           <ul class="tags" aria-label="使用技術"><li>WordPress</li><li>WooCommerce</li><li>Tatsu</li><li>Slider Revolution</li><li>WP Rocket</li></ul>
           <p><a class="text-link" href="https://humongousfan.com/all-hvls-fans/" aria-label="瀏覽 Humongous Fan">瀏覽網站 ↗</a></p>
         </article>
@@ -143,6 +170,37 @@
           <div><h3>持續研究 AWS AI 應用</h3><p>探索 Amazon Bedrock、RAG 知識檢索與語音處理在智慧客服的應用。</p></div>
         </div>
       </div>
+    </section>
+
+    <section id="cooperate" class="container cooperation" aria-labelledby="cooperate-title">
+      <h2 id="cooperate-title">合作方式</h2>
+      <p>接受全遠端兼職與按件接案，平日白天也可安排線上會議。可先依需求確認交付內容、工時與驗收方式。</p>
+      <div class="skill-grid">
+        <article class="skill"><h3>網站建置與改版</h3><p>WordPress／WooCommerce 網站、品牌電商頁及 Vue.js／React 前端。</p></article>
+        <article class="skill"><h3>API 串接與流程自動化</h3><p>整合第三方 API、資料庫與 Python 自動化腳本。</p></article>
+        <article class="skill"><h3>雲端部署與維運</h3><p>AWS、Kubernetes 服務部署、監控與異常排查。</p></article>
+      </div>
+    </section>
+
+    <section id="resume" class="container resume" aria-labelledby="resume-title">
+      <div class="resume-heading">
+        <h2 id="resume-title">中文履歷</h2>
+        <button class="text-link resume-print" type="button" hidden>列印／另存 PDF</button>
+      </div>
+      <article class="skill resume-content">
+        <h3>陳志瑋｜全端與雲端工程師</h3>
+        <p>具備網站前後端開發、工業物聯網系統整合、AWS／Kubernetes 部署及上線維運經驗。</p>
+        <h4>工作經歷</h4>
+        <ul>
+          <li><strong>中華電信｜軟體工程師</strong> — 工業物聯網平台開發、AWS 環境建置、監控與維運。</li>
+          <li><strong>鴻海精密工業｜資深工程師</strong> — Angular OTT 機上盒管理平台、遠端更新與 Nginx 部署。</li>
+          <li><strong>資訊工業策進會｜副工程師</strong> — In-EMS 企業能源精算師開發，整合 15 項智慧感測設備。</li>
+        </ul>
+        <h4>技術與資格</h4>
+        <p>Java／Spring Boot、Python、Vue.js／Nuxt、React／Next.js、WordPress／WooCommerce、AWS／EKS、Kubernetes、Grafana。</p>
+        <p>國立臺中科技大學資訊工程碩士。AWS Certified Cloud Practitioner。</p>
+        <p><a class="text-link" href="mailto:a0932384743@gmail.com">a0932384743@gmail.com</a></p>
+      </article>
     </section>
 
     <section id="contact" class="contact container" aria-labelledby="contact-title">
