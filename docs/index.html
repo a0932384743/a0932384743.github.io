@@ -8,6 +8,17 @@
   <title>陳志瑋 Jr-Wei Chen｜雲端與全端工程</title>
   <link rel="stylesheet" href="./site.css?v=5">
   <script src="./site.js?v=4" defer></script>
+  <style>
+    .language-toggle { flex: 0 0 auto; margin-inline-start: auto; padding: 6px 10px; border: 1px solid var(--line); border-radius: 100px; background: white; color: var(--accent); font: inherit; font-size: .8rem; cursor: pointer; }
+    .language-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .nav-links a { white-space: nowrap; }
+    @media (min-width: 761px) { .nav-links { gap: clamp(12px, 2.5vw, 32px); } }
+    @media (max-width: 650px) {
+      .nav { height: auto; min-height: 68px; flex-wrap: wrap; align-content: center; padding-block: 9px; }
+      .nav-links { order: 2; flex: 1 0 100%; flex-wrap: wrap; justify-content: space-between; column-gap: 8px; row-gap: 4px; }
+      .story-visual { top: 92px; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">跳至主要內容</a>
@@ -15,6 +26,7 @@
     <nav class="container nav" aria-label="主選單">
       <a class="brand" href="#top"><span aria-hidden="true">JW</span> Jr-Wei Chen</a>
       <div class="nav-links"><a href="#work">專案</a><a href="#skills">技能</a><a href="#experience">經歷</a><a href="#cooperate">合作</a><a href="#contact">聯絡 ↗</a></div>
+      <button class="language-toggle" type="button" lang="en" aria-label="Switch to English" hidden>EN</button>
     </nav>
   </header>
   <main id="main">
@@ -210,5 +222,203 @@
     </section>
   </main>
   <footer class="container footer"><span>陳志瑋 · Jr-Wei Chen</span><a href="#top">回到頂端 ↑</a></footer>
+  <script>
+(() => {
+  const english = new Map(Object.entries({
+  "陳志瑋 Jr-Wei Chen｜雲端與全端工程": "Jr-Wei Chen | Cloud & Full-Stack Engineering",
+  "跳至主要內容": "Skip to main content",
+  "專案": "Projects",
+  "技能": "Skills",
+  "經歷": "Experience",
+  "合作": "Work with me",
+  "聯絡 ↗": "Contact ↗",
+  "陳志瑋 · JR-WEI CHEN": "JR-WEI CHEN",
+  "從全端開發": "From full-stack development",
+  "到": "to",
+  "雲端維運": "cloud operations",
+  "資深全端／雲端工程師（自由工作者）": "Senior Full-Stack & Cloud Engineer (Freelance)",
+  "曾參與工業物聯網平台開發與 AWS 雲端建置，具備 Kubernetes 服務上線、監控與維運經驗。": "I’ve worked on industrial IoT platforms and AWS infrastructure, including Kubernetes deployments, monitoring, and production operations.",
+  "可全遠端兼職或按件合作，平日白天可配合線上會議。": "Available for fully remote part-time or project work, with weekday daytime availability for online meetings.",
+  "探索專案": "Explore projects",
+  "中文履歷 ↓": "Résumé ↓",
+  "拖曳或用方向鍵探索": "Drag or use the arrow keys to explore",
+  "暫停動畫": "Pause animation",
+  "IoT 裝置": "IoT device",
+  "IoT 裝置收集感測值，並送出遙測資料。": "The IoT device collects sensor readings and sends telemetry.",
+  "模擬資料傳送": "Simulate data flow",
+  "重設視角": "Reset view",
+  "專案案例": "Case study",
+  "工業物聯網平台": "Industrial IoT Platform",
+  "在中華電信參與平台從開發到上線的各個階段。測試環境採雲地整合，正式環境在 AWS 執行。": "At Chunghwa Telecom, I contributed to the platform from development through launch. The test environment connected on-premises systems to the cloud, and production ran on AWS.",
+  "開發": "Develop",
+  "建置": "Deploy",
+  "維運": "Operate",
+  "開發設備管理介面與 API": "Build the device management UI and APIs",
+  "串接感測資料與後端服務，讓使用者能監控設備狀態與管理平台資料。": "Connect sensor data to backend services so users can monitor device status and manage platform data.",
+  "建置測試與正式環境": "Set up test and production environments",
+  "測試環境透過 Site-to-Site VPN 連接地端 VM 與 AWS。正式環境採用 AWS 上的 Kubernetes 叢集與負載平衡。": "The test environment connected on-premises VMs to AWS through a site-to-site VPN. Production used Kubernetes clusters and load balancing on AWS.",
+  "上線後的監控與維運": "Monitor and operate in production",
+  "整合指標、日誌與告警，將日誌備份至 S3，並透過 Cost Explorer 追蹤費用。上線後負責問題排查、資源調校與配合外部稽核。": "Integrated metrics, logs, and alerts, backed up logs to S3, and tracked spending with Cost Explorer. After launch, I handled troubleshooting and resource tuning and supported external audits.",
+  "雲端維運案例": "Cloud Operations Case Study",
+  "問題": "Challenge",
+  "工業物聯網平台上線後，需要掌握容器服務狀態、排查異常，並追蹤 AWS 資源成本。": "After launch, the industrial IoT platform needed visibility into container health, a way to investigate incidents, and a way to track AWS resource costs.",
+  "做法": "Approach",
+  "整合 Prometheus 指標、Grafana 儀表板與 Loki 日誌，將日誌備份至 S3，並使用 CloudWatch 與 Cost Explorer 追蹤服務及費用。": "Combined Prometheus metrics, Grafana dashboards, and Loki logs. Backed up logs to S3 and used CloudWatch and Cost Explorer to track services and costs.",
+  "成果": "Outcome",
+  "維運時可從指標發現異常，再用日誌定位問題，並依資源用量評估調校與成本。": "Operators can detect anomalies in metrics, use logs to locate issues, and use consumption data to assess performance and cost.",
+  "網站作品集": "Web Portfolio",
+  "OPENTIX 兩廳院文化生活": "OPENTIX",
+  "藝文節目探索與售票平台。觀眾可依音樂、戲劇、舞蹈等類型探索節目，查閱演出場次並線上購票。支援電子票的活動可使用電子票入場。": "An arts event discovery and ticketing platform. Visitors can browse music, theatre, dance, and other events, check showtimes, and buy tickets online. Supported events accept electronic tickets.",
+  "專案經驗涵蓋 Vue.js／Nuxt 前端技術及藝文售票網站。": "Project experience includes Vue.js and Nuxt for an arts ticketing website.",
+  "瀏覽網站 ↗": "Visit site ↗",
+  "輔具家 ATHome": "ATHome",
+  "輔具與長照資訊平台。使用者可依需求查找商品、品牌及附近門市，了解住宅改造服務，以及輔具評估、補助申請與選購流程。": "An assistive device and long-term care information platform. Visitors can find products, brands, and stores, explore home modification services, and learn about evaluations, subsidies, and purchasing.",
+  "精品咖啡品牌官網。訪客可查看咖啡與餐點分類、門市資訊和品牌消息，並從官網前往訂位管道或線上商城。": "A specialty coffee brand website with menus, store information, and news, plus links to reservations and the online shop.",
+  "Marshall 台灣總代理的品牌電商頁。彙整耳機、藍牙喇叭及家庭劇院等產品，讓訪客瀏覽價格、將商品加入購物車，並查詢授權通路與售後服務。": "The e-commerce page for Marshall’s Taiwanese distributor. Visitors can browse headphones, Bluetooth speakers, and home theater products, add items to their cart, and find authorized retailers and after-sales support.",
+  "專案經驗涵蓋 React／Next.js 前端技術及品牌電商頁。": "Project experience includes React and Next.js for a brand e-commerce page.",
+  "元德網路科技": "Yuande Digital",
+  "網站設計與數位行銷公司的形象官網。透過網站設計、品牌視覺與影片製作等案例展示服務成果，提供企業客戶了解服務與聯繫諮詢的入口。": "A corporate website for a web design and digital marketing company. It showcases web, branding, and video projects and gives prospective clients a way to explore services and get in touch.",
+  "工業用高流量低轉速（HVLS）風扇的英文產品型錄。依系列與尺寸整理機型，方便採購方查閱規格、安裝資料並提出詢價。": "An English product catalog for high-volume, low-speed industrial fans. Buyers can browse by series and size, review specifications and installation materials, and request quotes.",
+  "專案經驗涵蓋 WordPress 產品型錄與 WooCommerce 平台。": "Project experience includes a WordPress product catalog and WooCommerce.",
+  "Jingmei Industry 的英文企業與產品展示網站。介紹化妝品瓶器、製造能力與 OEM／ODM 服務，方便海外客戶了解產品系列及客製合作選項。": "An English corporate and product website for Jingmei Industry. It presents cosmetic packaging, manufacturing capabilities, and OEM/ODM services for international buyers.",
+  "技能與工具": "Skills & Tools",
+  "前端與介面": "Frontend & Interfaces",
+  "打造響應式管理介面，串接後端 API 並呈現設備狀態。": "Build responsive management interfaces that connect to backend APIs and display device status.",
+  "後端與資料": "Backend & Data",
+  "開發服務與 API，處理資料庫整合與時序資料維運。": "Build services and APIs, integrate databases, and maintain time-series data systems.",
+  "雲端與容器": "Cloud & Containers",
+  "建置 AWS 測試與正式環境，管理容器部署、網路與負載平衡。": "Build AWS test and production environments and manage container deployment, networking, and load balancing.",
+  "監控與維運": "Monitoring & Operations",
+  "串接監控與日誌，追蹤雲端費用並排查服務問題。": "Integrate monitoring and logs, track cloud costs, and troubleshoot service issues.",
+  "職涯與研究": "Career & Research",
+  "工作經歷": "Work Experience",
+  "2021.08 入職 · 已離職": "Joined Aug 2021 · Former role",
+  "中華電信": "Chunghwa Telecom",
+  "軟體工程師": "Software Engineer",
+  "開發工業物聯網平台，建置 AWS 測試與正式環境，負責上線後的監控與維運。": "Developed an industrial IoT platform, set up AWS test and production environments, and handled monitoring and operations after launch.",
+  "鴻海精密工業": "Hon Hai Precision Industry (Foxconn)",
+  "資深工程師": "Senior Engineer",
+  "以 Angular 開發 OTT 機上盒管理平台，參與遠端更新與 Nginx 部署。": "Developed an Angular management platform for OTT set-top boxes and contributed to remote updates and Nginx deployment.",
+  "資訊工業策進會": "Institute for Information Industry",
+  "副工程師": "Associate Engineer",
+  "開發 In-EMS 企業能源精算師，整合智慧電表與溫溼度計等 15 項智慧感測設備。": "Developed the In-EMS enterprise energy management system and integrated 15 types of devices, including smart meters and temperature and humidity sensors.",
+  "2024 年取得 · 有效至 2027 年 4 月": "Earned in 2024 · Valid through April 2027",
+  "國立臺中科技大學 · 資訊工程碩士": "National Taichung University of Science and Technology · M.S. in Computer Science and Information Engineering",
+  "研究領域為機器視覺與影像對位。": "Research focused on machine vision and image registration.",
+  "持續研究 AWS AI 應用": "AWS AI Research",
+  "探索 Amazon Bedrock、RAG 知識檢索與語音處理在智慧客服的應用。": "Exploring Amazon Bedrock, retrieval-augmented generation (RAG), and speech processing for customer support.",
+  "合作方式": "Work With Me",
+  "接受全遠端兼職與按件接案，平日白天也可安排線上會議。可先依需求確認交付內容、工時與驗收方式。": "Available for fully remote part-time and project work, including weekday daytime meetings. We can agree on deliverables, hours, and acceptance criteria before starting.",
+  "網站建置與改版": "Website Development & Redesign",
+  "WordPress／WooCommerce 網站、品牌電商頁及 Vue.js／React 前端。": "WordPress and WooCommerce sites, brand storefronts, and Vue.js or React frontends.",
+  "API 串接與流程自動化": "API Integration & Workflow Automation",
+  "整合第三方 API、資料庫與 Python 自動化腳本。": "Integrate third-party APIs, databases, and Python automation scripts.",
+  "雲端部署與維運": "Cloud Deployment & Operations",
+  "AWS、Kubernetes 服務部署、監控與異常排查。": "AWS and Kubernetes deployments, monitoring, and troubleshooting.",
+  "中文履歷": "Résumé",
+  "列印／另存 PDF": "Print or save as PDF",
+  "陳志瑋｜全端與雲端工程師": "Jr-Wei Chen | Full-Stack & Cloud Engineer",
+  "具備網站前後端開發、工業物聯網系統整合、AWS／Kubernetes 部署及上線維運經驗。": "Experience in frontend and backend development, industrial IoT integration, and AWS and Kubernetes deployment and production operations.",
+  "中華電信｜軟體工程師": "Chunghwa Telecom | Software Engineer",
+  "— 工業物聯網平台開發、AWS 環境建置、監控與維運。": "— Industrial IoT development, AWS infrastructure, monitoring, and operations.",
+  "鴻海精密工業｜資深工程師": "Hon Hai Precision Industry | Senior Engineer",
+  "— Angular OTT 機上盒管理平台、遠端更新與 Nginx 部署。": "— Angular-based OTT set-top box management, remote updates, and Nginx deployment.",
+  "資訊工業策進會｜副工程師": "Institute for Information Industry | Associate Engineer",
+  "— In-EMS 企業能源精算師開發，整合 15 項智慧感測設備。": "— Developed In-EMS and integrated 15 types of smart sensing devices.",
+  "技術與資格": "Technical Skills & Credentials",
+  "國立臺中科技大學資訊工程碩士。AWS Certified Cloud Practitioner。": "M.S. in Computer Science and Information Engineering, National Taichung University of Science and Technology. AWS Certified Cloud Practitioner.",
+  "聯絡我": "Contact",
+  "寄送 Email": "Email me",
+  "陳志瑋 · Jr-Wei Chen": "Jr-Wei Chen",
+  "回到頂端 ↑": "Back to top ↑",
+  "陳志瑋 Jr-Wei Chen，資深全端／雲端工程師（自由工作者）。全端開發、AWS 雲端建置與 Kubernetes 維運。": "Jr-Wei Chen, freelance senior full-stack and cloud engineer. Full-stack development, AWS infrastructure, and Kubernetes operations.",
+  "主選單": "Main navigation",
+  "雲端模型": "Cloud model",
+  "選擇資料路徑節點": "Select a data flow node",
+  "跳至專案階段": "Jump to a project phase",
+  "使用技術": "Technologies",
+  "瀏覽 OPENTIX 兩廳院文化生活": "Visit OPENTIX",
+  "瀏覽 輔具家 ATHome": "Visit ATHome",
+  "瀏覽 UUCAFE": "Visit UUCAFE",
+  "瀏覽 Marshall": "Visit Marshall",
+  "瀏覽 元德網路科技": "Visit Yuande Digital",
+  "瀏覽 Humongous Fan": "Visit Humongous Fan",
+  "瀏覽 GINMEI 2024": "Visit GINMEI 2024",
+  "播放動畫": "Play animation",
+  "Kubernetes 上的服務接收並處理遙測資料。": "A service on Kubernetes receives and processes the telemetry.",
+  "Grafana 儀表板呈現指標，協助維運人員追蹤狀態。": "A Grafana dashboard displays metrics so operators can track system status.",
+  "1／3 · 裝置送出一筆模擬遙測資料。": "1/3 · The device sends a simulated telemetry record.",
+  "2／3 · Kubernetes 服務接收並處理資料。": "2/3 · The Kubernetes service receives and processes the data.",
+  "3／3 · Grafana 顯示模擬指標，資料傳送完成。": "3/3 · Grafana shows the simulated metric. Transfer complete."
+}));
+  const original = new Map([...english].map(([zh, en]) => [en, zh]));
+  const toggle = document.querySelector('.language-toggle');
+  const dynamicElements = [...document.querySelectorAll('.cloud-status, .motion-toggle')];
+  const localizable = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (dynamicElements.some(element => element.contains(node))) continue;
+    const key = node.data.trim();
+    if (english.has(key)) localizable.push({node, source: node.data, key});
+  }
+
+  const attributes = [...document.querySelectorAll('[aria-label], meta[name="description"]')]
+    .map(element => {
+      const name = element.tagName === 'META' ? 'content' : 'aria-label';
+      return {element, name, key: element.getAttribute(name)};
+    })
+    .filter(({key}) => english.has(key));
+  const title = document.title;
+  const pageUrl = new URL(location.href);
+  const supported = ['zh-Hant', 'en'];
+  let language = 'zh-Hant';
+  const storageKey = 'portfolio-language';
+
+  function refreshDynamicText() {
+    for (const element of dynamicElements) {
+      const value = element.textContent.trim();
+      const translated = (language === 'en' ? english : original).get(value);
+      if (translated && translated !== value) element.textContent = translated;
+    }
+  }
+
+  function render(nextLanguage) {
+    language = nextLanguage;
+    document.documentElement.lang = language;
+    const isEnglish = language === 'en';
+    for (const {node, source, key} of localizable) {
+      node.data = isEnglish ? source.replace(key, english.get(key)) : source;
+    }
+    for (const {element, name, key} of attributes) {
+      element.setAttribute(name, isEnglish ? english.get(key) : key);
+    }
+    document.title = isEnglish ? english.get(title) : title;
+    toggle.textContent = isEnglish ? '繁中' : 'EN';
+    toggle.lang = isEnglish ? 'zh-Hant' : 'en';
+    toggle.setAttribute('aria-label', isEnglish ? '切換到繁體中文' : 'Switch to English');
+    refreshDynamicText();
+  }
+
+  const observer = new MutationObserver(refreshDynamicText);
+  for (const element of dynamicElements) {
+    observer.observe(element, {childList: true, characterData: true, subtree: true});
+  }
+  toggle.addEventListener('click', () => {
+    render(language === 'en' ? 'zh-Hant' : 'en');
+    try { localStorage.setItem(storageKey, language); } catch {}
+    const url = new URL(location.href);
+    if (language === 'en') url.searchParams.set('lang', 'en');
+    else url.searchParams.delete('lang');
+    history.replaceState(history.state, '', url);
+  });
+
+  let preferred;
+  try { preferred = localStorage.getItem(storageKey); } catch {}
+  const requested = pageUrl.searchParams.get('lang');
+  render(supported.includes(requested) ? requested : supported.includes(preferred) ? preferred : 'zh-Hant');
+  toggle.hidden = false;
+})();
+  </script>
 </body>
 </html>
